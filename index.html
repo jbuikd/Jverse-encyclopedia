@@ -2,115 +2,111 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JVerse Encyclopedia</title>
-<style>
-* { box-sizing: border-box; }body {
-margin: 0;
-font-family: Arial, sans-serif;
-background: #f6f6f6;
-color: #202122;
+<title>JVerse Encyclopedia</title><link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#263b59">
+<meta name="description" content="The official public encyclopedia of the JVerse multiverse."><style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f6f6f6;
+    color: #202122;
 }
 
 header {
-background: #ffffff;
-padding: 20px;
-border-bottom: 1px solid #a7d7f9;
+    background: white;
+    padding: 20px;
+    border-bottom: 1px solid #a7d7f9;
 }
 
-header h1 {
-color: #245a86;
-margin: 0;
-}
-
-header p { margin-bottom: 0; }
+header h1 { color: #245a86; margin: 0; }
 
 nav {
-background: #eaf3fa;
-padding: 12px;
-border-bottom: 1px solid #a7d7f9;
+    background: #eaf3fa;
+    padding: 12px;
+    border-bottom: 1px solid #a7d7f9;
 }
 
-nav a {
-color: #0645ad;
-margin-right: 15px;
-text-decoration: none;
+nav a, aside a {
+    color: #0645ad;
+    text-decoration: none;
 }
+
+nav a { margin-right: 15px; }
 
 .container {
-display: flex;
-gap: 20px;
-max-width: 1100px;
-margin: 25px auto;
-padding: 15px;
+    display: flex;
+    gap: 20px;
+    max-width: 1100px;
+    margin: 25px auto;
+    padding: 15px;
 }
 
 aside {
-width: 210px;
-background: white;
-padding: 15px;
-border: 1px solid #ccc;
-height: fit-content;
+    width: 210px;
+    background: white;
+    padding: 15px;
+    border: 1px solid #ccc;
+    height: fit-content;
 }
 
 aside a {
-display: block;
-color: #0645ad;
-margin: 12px 0;
-text-decoration: none;
+    display: block;
+    margin: 12px 0;
 }
 
 main {
-background: white;
-border: 1px solid #ccc;
-padding: 25px;
-flex: 1;
-min-width: 0;
+    background: white;
+    border: 1px solid #ccc;
+    padding: 25px;
+    flex: 1;
+    min-width: 0;
 }
 
 h2 {
-border-bottom: 1px solid #aaa;
-padding-bottom: 8px;
-color: #245a86;
+    border-bottom: 1px solid #aaa;
+    padding-bottom: 8px;
+    color: #245a86;
 }
 
 .cards {
-display: grid;
-grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-gap: 12px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
 }
 
 .card {
-background: #f5faff;
-border: 1px solid #a7d7f9;
-padding: 16px;
-border-radius: 4px;
+    background: #f5faff;
+    border: 1px solid #a7d7f9;
+    padding: 16px;
+    border-radius: 4px;
 }
 
 .card h3 { color: #0645ad; }
 
-a { color: #0645ad; }
-
-footer {
-text-align: center;
-padding: 25px;
-color: #666;
+.card a {
+    color: #0645ad;
 }
 
 input {
-width: 100%;
-padding: 12px;
-border: 1px solid #aaa;
-margin: 10px 0 20px;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #aaa;
+    margin: 10px 0 20px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #666;
 }
 
 @media(max-width: 650px) {
-.container { flex-direction: column; }
-aside { width: 100%; }
+    .container { flex-direction: column; }
+    aside { width: 100%; }
 }
-</style>
-
-</head>
-<body><header>
+</style></head><body><header>
     <h1>JVerse Encyclopedia</h1>
     <p>The encyclopedia of the JVerse Multiverse.</p>
 </header><nav>
@@ -129,7 +125,11 @@ aside { width: 100%; }
 </aside><main id="home"><h2>Welcome to the JVerse Encyclopedia!</h2><p>
 Welcome to the public encyclopedia dedicated to documenting
 the characters, universes, stories, powers and lore of JVerse.
-</p><input type="text" id="search" placeholder="Search the JVerse Encyclopedia..." oninput="searchCards()"><h2 id="universes">Universe Directory</h2><div class="cards" id="directory"><div class="card">
+</p><input type="text" id="search"
+placeholder="Search the JVerse Encyclopedia..."
+oninput="searchCards()">
+
+<h2 id="universes">Universe Directory</h2><div class="cards" id="directory"><div class="card">
 <h3><a href="lego-dangers.html">LEGO Dangers</a></h3>
 <p>Featuring Queen, King and their world.</p>
 </div><div class="card">
@@ -169,10 +169,18 @@ the characters, universes, stories, powers and lore of JVerse.
 </footer><script>
 function searchCards() {
     const query = document.getElementById("search").value.toLowerCase();
+
     document.querySelectorAll("#directory .card").forEach(card => {
         card.style.display = card.innerText.toLowerCase().includes(query)
             ? "block" : "none";
     });
 }
+
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js")
+        .catch(error => console.log("Service worker error:", error));
+    });
+}
 </script></body>
-                                                                                                                                                       </html>
+</html>
