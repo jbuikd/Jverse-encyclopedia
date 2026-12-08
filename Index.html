@@ -1,0 +1,178 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JVerse Encyclopedia</title>
+<style>
+* { box-sizing: border-box; }body {
+margin: 0;
+font-family: Arial, sans-serif;
+background: #f6f6f6;
+color: #202122;
+}
+
+header {
+background: #ffffff;
+padding: 20px;
+border-bottom: 1px solid #a7d7f9;
+}
+
+header h1 {
+color: #245a86;
+margin: 0;
+}
+
+header p { margin-bottom: 0; }
+
+nav {
+background: #eaf3fa;
+padding: 12px;
+border-bottom: 1px solid #a7d7f9;
+}
+
+nav a {
+color: #0645ad;
+margin-right: 15px;
+text-decoration: none;
+}
+
+.container {
+display: flex;
+gap: 20px;
+max-width: 1100px;
+margin: 25px auto;
+padding: 15px;
+}
+
+aside {
+width: 210px;
+background: white;
+padding: 15px;
+border: 1px solid #ccc;
+height: fit-content;
+}
+
+aside a {
+display: block;
+color: #0645ad;
+margin: 12px 0;
+text-decoration: none;
+}
+
+main {
+background: white;
+border: 1px solid #ccc;
+padding: 25px;
+flex: 1;
+min-width: 0;
+}
+
+h2 {
+border-bottom: 1px solid #aaa;
+padding-bottom: 8px;
+color: #245a86;
+}
+
+.cards {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+gap: 12px;
+}
+
+.card {
+background: #f5faff;
+border: 1px solid #a7d7f9;
+padding: 16px;
+border-radius: 4px;
+}
+
+.card h3 { color: #0645ad; }
+
+a { color: #0645ad; }
+
+footer {
+text-align: center;
+padding: 25px;
+color: #666;
+}
+
+input {
+width: 100%;
+padding: 12px;
+border: 1px solid #aaa;
+margin: 10px 0 20px;
+}
+
+@media(max-width: 650px) {
+.container { flex-direction: column; }
+aside { width: 100%; }
+}
+</style>
+
+</head>
+<body><header>
+    <h1>JVerse Encyclopedia</h1>
+    <p>The encyclopedia of the JVerse Multiverse.</p>
+</header><nav>
+    <a href="#home">Main Page</a>
+    <a href="#universes">Universes</a>
+    <a href="#characters">Characters</a>
+    <a href="#powers">Powers</a>
+</nav><div class="container"><aside>
+    <h3>Navigation</h3>
+    <a href="#home">Main Page</a>
+    <a href="#universes">Universe Directory</a>
+    <a href="#characters">Characters</a>
+    <a href="#powers">Powers & Abilities</a>
+    <a href="#gods">Gods & Entities</a>
+    <a href="#chapters">Chapters & Stories</a>
+</aside><main id="home"><h2>Welcome to the JVerse Encyclopedia!</h2><p>
+Welcome to the public encyclopedia dedicated to documenting
+the characters, universes, stories, powers and lore of JVerse.
+</p><input type="text" id="search" placeholder="Search the JVerse Encyclopedia..." oninput="searchCards()"><h2 id="universes">Universe Directory</h2><div class="cards" id="directory"><div class="card">
+<h3>LEGO Dangers</h3>
+<p>Featuring Queen, King and their world.</p>
+</div><div class="card">
+<h3>Mansionarics</h3>
+<p>Featuring Pinko.</p>
+</div><div class="card">
+<h3>CVSM</h3>
+<p>Featuring Meroil and the Creatures and Monsters.</p>
+</div><div class="card">
+<h3>The 5 Zulphors</h3>
+<p>Featuring the five Zulphors.</p>
+</div><div class="card">
+<h3>Detectivity</h3>
+<p>Featuring Detective Danny.</p>
+</div><div class="card">
+<h3>MVB</h3>
+<p>Mischa's Vampire Blood.</p>
+</div><div class="card">
+<h3>Spiritual Attack</h3>
+<p>Featuring the Ordinary Person.</p>
+</div><div class="card">
+<h3>Sesquiakal</h3>
+<p>Universe directory entry.</p>
+</div><div class="card">
+<h3>Fallen Knights</h3>
+<p>Universe directory entry.</p>
+</div><div class="card">
+<h3>Unknownity</h3>
+<p>Universe directory entry.</p>
+</div></div><h2 id="characters">Characters</h2>
+<p>Character profiles and biographies will be added here.</p><h2 id="powers">Powers & Abilities</h2>
+<p>Discover the different abilities and energy systems of JVerse.</p><h2 id="gods">Gods & Entities</h2>
+<p>Explore the higher beings and entities of the multiverse.</p><h2 id="chapters">Chapters & Stories</h2>
+<p>Explore the stories and chapters of JVerse.</p></main>
+</div><footer>
+    JVerse Encyclopedia | Fan-created encyclopedia
+</footer><script>
+function searchCards() {
+    const query = document.getElementById("search").value.toLowerCase();
+    document.querySelectorAll("#directory .card").forEach(card => {
+        card.style.display = card.innerText.toLowerCase().includes(query)
+            ? "block" : "none";
+    });
+}
+</script></body>
+                                                                                                                                                       </html>
